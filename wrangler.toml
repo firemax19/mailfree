@@ -1,0 +1,42 @@
+name = "mailfree"
+# name = "mail-exhibit"
+main = "src/server.js"
+compatibility_date = "2024-01-01"
+keep_vars=true
+
+# D1 数据库绑定
+[[d1_databases]]
+binding = "TEMP_MAIL_DB"
+database_name = "mail_free_db" #你的d1数据库名称
+database_id = "fd14da6d-89fe-4a66-ab48-6d3a876b92f3" # 你的database_id
+# 登录会话过期时间（单位：天，默认7天）
+# 环境变量
+[vars]
+# FORWARD_RULES="[{"prefix":"vip","email":"a@example.com"},{"prefix":"*","email":"example@qq.com"}]"
+ADMIN_NAME="admin"
+ADMIN_PASSWORD="ab+6kj1p/+4="
+GUEST_PASSWORD="gu1st"
+JWT_TOKEN="dwdawdageaeafa"
+JWT_TOKENGUEST_PASSWORD="dsadwhykuk"
+SESSION_EXPIRE_DAYS="365"
+MAIL_DOMAIN="firemax.ccwu.cc"
+RESEND_API_KEY="ab+6kj1p/+4="
+SENDFLARE_API_KEY="ab+6kj1p/+4="
+CYBERPERSONS_API_KEY="ab+6kj1p/+4="
+
+
+# 静态资源目录（Workers + Assets）
+[assets]
+directory = "public"
+# 显式指定绑定名，确保在 Worker 中通过 env.ASSETS 可用
+binding = "ASSETS"
+
+
+# R2 存储桶绑定（用于保存完整 EML 内容）
+[[r2_buckets]]
+binding = "MAIL_EML"
+bucket_name = "mail-eml"
+
+# wrangler.toml (wrangler v3.88.0^) 日志服务
+# [observability.logs]
+# enabled = true
